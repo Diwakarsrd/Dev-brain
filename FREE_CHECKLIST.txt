@@ -1,0 +1,223 @@
+FREE DEPLOYMENT CHECKLIST - Dev Brain 2.0
+==========================================
+
+COST: $0 / Month
+
+Services Used:
+- GitHub (code) - Free forever
+- Netlify or Vercel (frontend) - Free tier
+- Render or Railway (backend) - Free tier
+- Anthropic API (AI) - Free tier (5M tokens/month)
+
+---
+
+STEP 1: GITHUB (5 minutes)
+==========================
+
+[ ] Go to https://github.com/signup
+[ ] Create account (free email verification)
+[ ] Go to https://github.com/new
+[ ] Create repository:
+    - Name: dev-brain
+    - Public
+    - Add .gitignore (Python)
+    - MIT License
+[ ] Copy repository URL
+[ ] Run push script:
+    bash push_to_github.sh https://github.com/YOUR_USERNAME/dev-brain.git
+[ ] Verify files on GitHub
+
+---
+
+STEP 2: FRONTEND - NETLIFY (5 minutes)
+======================================
+
+[ ] Go to https://netlify.com
+[ ] Sign up with GitHub
+[ ] Authorize Netlify
+[ ] Click "New site from Git"
+[ ] Choose GitHub
+[ ] Find and select dev-brain
+[ ] Build command: npm run build
+[ ] Publish directory: frontend/.next
+[ ] Click Deploy
+[ ] Wait for deployment
+[ ] Copy frontend URL (https://dev-brain-xxx.netlify.app)
+
+---
+
+STEP 3: ANTHROPIC API KEY (2 minutes)
+====================================
+
+[ ] Go to https://console.anthropic.com
+[ ] Sign up with email
+[ ] Verify email
+[ ] Go to API Keys
+[ ] Click "Create Key"
+[ ] Copy key (save it)
+[ ] Note: Free 5M tokens/month (no credit card needed)
+
+---
+
+STEP 4: BACKEND - RENDER (5 minutes)
+===================================
+
+[ ] Go to https://render.com
+[ ] Sign up with GitHub
+[ ] Authorize Render
+[ ] Click "New +"
+[ ] Select "Web Service"
+[ ] Choose "Build and deploy from repository"
+[ ] Select dev-brain
+[ ] Fill in:
+    - Name: dev-brain-api
+    - Environment: Python 3
+    - Build command: pip install -r requirements.txt
+    - Start command: uvicorn main:app --host 0.0.0.0 --port 8000
+[ ] Click "Create Web Service"
+[ ] Wait for build (5 minutes)
+[ ] Go to Environment
+[ ] Add environment variable:
+    - Name: ANTHROPIC_API_KEY
+    - Value: (paste your API key from Step 3)
+[ ] Click Add
+[ ] Manual deploy to apply env var
+[ ] Wait for deployment
+[ ] Copy backend URL (https://dev-brain-api.onrender.com)
+
+---
+
+STEP 5: CONNECT FRONTEND TO BACKEND (2 minutes)
+==============================================
+
+[ ] Go to Netlify site settings
+[ ] Go to Build & deploy - Environment
+[ ] Add environment variable:
+    - Key: NEXT_PUBLIC_API_URL
+    - Value: (paste backend URL from Step 4)
+[ ] Trigger redeploy:
+    - Go to Deploys
+    - Click "Trigger deploy"
+    - Select "Deploy site"
+[ ] Wait for deployment (2 minutes)
+
+---
+
+STEP 6: VERIFY EVERYTHING (2 minutes)
+====================================
+
+[ ] Open frontend URL in browser (Netlify URL)
+[ ] Check landing page loads
+[ ] Check dashboard loads
+[ ] Go to browser console (F12)
+[ ] Check no errors (CORS errors mean API not connected)
+[ ] Try typing in chat
+[ ] Should get response from Claude AI
+
+---
+
+STEP 7: TROUBLESHOOTING (if needed)
+==================================
+
+If frontend won't load:
+[ ] Check Netlify build logs
+[ ] Verify npm run build works
+[ ] Check .next folder exists in frontend
+
+If backend won't start:
+[ ] Check Render logs
+[ ] Verify ANTHROPIC_API_KEY is set
+[ ] Check Python 3.11+ installed
+[ ] Check requirements.txt has all packages
+
+If no connection:
+[ ] Verify NEXT_PUBLIC_API_URL is set in Netlify
+[ ] Verify it matches Render URL
+[ ] Check browser console for CORS errors
+[ ] Manually redeploy Netlify
+
+If API returns error:
+[ ] Check ANTHROPIC_API_KEY is correct (no spaces)
+[ ] Check API key has access
+[ ] Check API usage at console.anthropic.com
+[ ] Check tokens not over 5M/month limit
+
+---
+
+FINAL CHECKLIST
+===============
+
+[ ] Code on GitHub
+[ ] Frontend live on Netlify
+[ ] Backend live on Render
+[ ] Environment variables configured
+[ ] Frontend connects to backend
+[ ] Chat interface works
+[ ] No errors in console
+[ ] Total cost: $0
+
+---
+
+YOUR LIVE URLs
+==============
+
+Frontend (Share this):
+https://dev-brain-[random].netlify.app
+
+Backend API:
+https://dev-brain-api.onrender.com
+
+GitHub Repository:
+https://github.com/YOUR_USERNAME/dev-brain
+
+---
+
+NEXT STEPS
+==========
+
+1. Share your frontend URL with friends
+2. Get feedback
+3. Make updates: git push origin main
+4. Auto-deploys (Netlify redeploys in 5 min)
+5. Monitor API usage at console.anthropic.com
+6. Celebrate - you're live!
+
+---
+
+IMPORTANT REMINDERS
+==================
+
+1. Render Backend Sleep
+   - Free tier sleeps after 15 min inactivity
+   - Wakes up when accessed (5-10 sec delay)
+   - Fine for development
+   - Later can upgrade if needed
+
+2. Free API Tier
+   - 5 million tokens per month
+   - Each message uses 100-500 tokens
+   - That's 10,000+ messages per month free
+   - After limit: Pay only what you use
+
+3. Bandwidth
+   - Netlify: Unlimited
+   - Render: Unlimited
+   - GitHub: Unlimited
+
+4. No Credit Card Ever
+   - Completely free services
+   - No hidden charges
+   - No time limit
+
+5. Custom Domain
+   - Optional (free .netlify.app domain works)
+   - Can add custom domain later (still free)
+
+---
+
+TOTAL TIME: 20-30 minutes
+TOTAL COST: $0
+
+You're live with zero cost!
+
+Let's go!

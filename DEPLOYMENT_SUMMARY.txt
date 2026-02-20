@@ -1,0 +1,167 @@
+DEV BRAIN 2.0 - DEPLOYMENT INSTRUCTIONS
+========================================
+
+DEPLOYMENT GUIDES AVAILABLE:
+
+1. DEPLOYMENT_GUIDE.md
+   - Start here for quick deployment
+   - 5 simple steps
+   - 20 minutes total time
+   - Best for: Getting live fast
+
+2. DEPLOYMENT_CHECKLIST.md
+   - Organized checklist format
+   - All steps with verification
+   - Troubleshooting included
+   - Best for: Making sure nothing is missed
+
+3. GITHUB_VERCEL_DEPLOYMENT.md
+   - Complete reference (50+ pages)
+   - Every detail explained
+   - Advanced configuration options
+   - CI/CD setup included
+   - Best for: Understanding everything
+
+4. deploy.sh
+   - Automated bash script
+   - Interactive setup
+   - Less typing required
+   - Best for: Automation
+
+--------
+
+THE 5-MINUTE OVERVIEW:
+
+1. Create GitHub repo at github.com/new
+2. Push your code: git push origin main
+3. Deploy frontend to Vercel (connect GitHub repo)
+4. Deploy backend to Railway (connect GitHub repo)
+5. Connect them with API URL environment variable
+
+DONE. Live worldwide in 20 minutes.
+
+--------
+
+WHAT YOU NEED:
+
+- GitHub account (free)
+- Vercel account (free, connect with GitHub)
+- Railway account (free, connect with GitHub)
+- Anthropic API Key (free: console.anthropic.com/api/keys)
+
+--------
+
+QUICK CHECKLIST:
+
+[ ] Create GitHub repo at github.com/new
+[ ] Push code to GitHub
+[ ] Create Vercel account and import repo
+[ ] Create Railway account and import repo
+[ ] Get ANTHROPIC_API_KEY
+[ ] Add ANTHROPIC_API_KEY to Railway environment
+[ ] Get Railway URL
+[ ] Add NEXT_PUBLIC_API_URL to Vercel environment
+[ ] Verify frontend loads
+[ ] Verify backend responds
+[ ] Verify they connect (test chat)
+
+--------
+
+DEPLOY URLS:
+
+After deploying, you will have:
+
+Code: https://github.com/YOUR_USERNAME/dev-brain
+Frontend: https://dev-brain.vercel.app
+Backend: https://dev-brain-api-production.up.railway.app
+
+--------
+
+ENVIRONMENT VARIABLES:
+
+Vercel (Frontend):
+  NEXT_PUBLIC_API_URL = https://dev-brain-api-production.up.railway.app
+
+Railway (Backend):
+  ANTHROPIC_API_KEY = sk-ant-v1-xxxxxxxxxxxx
+  PYTHONUNBUFFERED = 1
+
+--------
+
+VERIFICATION COMMANDS:
+
+Test frontend loads:
+  curl https://dev-brain.vercel.app
+
+Test backend responds:
+  curl https://dev-brain-api-production.up.railway.app/api/health
+
+Expected backend response:
+  {"status":"ok","repos":0}
+
+--------
+
+TROUBLESHOOTING:
+
+Frontend won't load:
+  - Check Vercel build logs
+  - Ensure npm run build works locally
+  - Check node_modules exists
+
+Backend won't start:
+  - Check Railway logs
+  - Ensure ANTHROPIC_API_KEY is set
+  - Check Python version is 3.11+
+
+No connection between frontend and backend:
+  - Verify NEXT_PUBLIC_API_URL is set in Vercel
+  - Verify it matches your Railway URL
+  - Check browser console for CORS errors
+  - Redeploy Vercel after changing env var
+
+--------
+
+AFTER DEPLOYMENT:
+
+Update code:
+  git add .
+  git commit -m "Your message"
+  git push origin main
+  (Auto-deploys to both Vercel and Railway)
+
+View logs:
+  Vercel: https://vercel.com/dashboard
+  Railway: https://railway.app/dashboard
+
+Add custom domain (optional):
+  Buy domain, add to Vercel settings, wait 24-48 hours
+
+--------
+
+NEXT STEPS:
+
+1. Read DEPLOYMENT_GUIDE.md
+2. Follow the 5 steps
+3. Verify everything works
+4. Share your live URL
+5. Update code as needed (git push = auto-deploy)
+
+--------
+
+DOCUMENTATION:
+
+README.md - Project overview
+QUICKSTART.md - Local development
+DEV_BRAIN_ARCHITECTURE.md - Technical details
+DESIGN_SYSTEM.md - UI/UX guide
+GITHUB_VERCEL_DEPLOYMENT.md - Complete deployment reference
+
+--------
+
+Questions? Read the relevant guide file.
+Ready? Start with DEPLOYMENT_GUIDE.md
+
+Time to deploy: 20 minutes
+Time to production: Now
+
+Let's go.
